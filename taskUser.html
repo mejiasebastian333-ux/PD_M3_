@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUDTASK</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="./CSS/main.css" />
+</head>
+
+<body>
+
+  <!-- ================= PANEL PRINCIPAL ================= -->
+  <div class="container py-4" id="taskPanel">
+
+    <!-- BOTÓN CREAR -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="mb-0">CRUDTASK</h2>
+
+      <div class="d-flex gap-2">
+        <button id="createTask" class="btn btn-primary">
+          + Create
+        </button>
+
+        <button id="profile" class="btn btn-primary">
+          👤 Profile
+        </button>
+
+        <button id="openTrash" class="btn btn-danger">
+          🗑️ Bin
+        </button>
+
+        <button id="logOut" class="btn btn-danger">
+          ➜] Log Out
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= COLUMNAS ================= -->
+    <div class="row justify-content-center gap-3">
+
+      <!-- TASK LIST -->
+      <div class="col-md-3">
+        <div class="card h-100">
+          <div class="card-header text-center fw-bold">
+            Task list
+          </div>
+          <div class="card-body" id="taskList">
+            <!-- tareas pendientes -->
+          </div>
+        </div>
+      </div>
+
+      <!-- DOING -->
+      <div class="col-md-3">
+        <div class="card h-100">
+          <div class="card-header text-center fw-bold">
+            Doing
+          </div>
+          <div class="card-body" id="doing">
+            <!-- tareas en proceso -->
+          </div>
+        </div>
+      </div>
+
+      <!-- DONE -->
+      <div class="col-md-3">
+        <div class="card h-100">
+          <div class="card-header text-center fw-bold">
+            Done
+          </div>
+          <div class="card-body" id="done">
+            <!-- tareas completadas -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= FORMULARIO ================= -->
+  <div class="container mt-4" id="taskForm">
+
+    <div class="card">
+      <div class="card-header fw-bold">
+        Create / Edit Task
+      </div>
+
+      <div class="card-body">
+        <form id="formMain">
+
+          <div class="mb-3">
+            <label class="form-label">Tittle</label>
+            <input
+              id="nameTask"
+              type="text"
+              class="form-control"
+              placeholder="Enter the assignment title"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea
+              id="description"
+              class="form-control"
+              rows="3"
+              placeholder="Describe the task"
+              required
+            ></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Urgency level</label>
+            <select
+              id="selecPriority"
+              class="form-select"
+              required
+            >
+              <option value="">Select an option</option>
+              <option value="high">High</option>
+              <option value="average">Average</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">
+              Save
+            </button>
+
+            <button
+              type="button"
+              id="cancelForm"
+              class="btn btn-secondary"
+            >
+              Cancel
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL PAPELERA ================= -->
+  <div id="trashModal">
+    <div class="trash-box">
+
+      <h5 class="mb-3">Bin</h5>
+
+      <div id="trashContent">
+        <p class="text-muted">No tasks were deleted.</p>
+      </div>
+
+      <div class="text-end mt-3">
+        <button id="closeTrash" class="btn btn-outline-danger">
+          Close
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="./JS/main.js"></script>
+
+</body>
+</html>
